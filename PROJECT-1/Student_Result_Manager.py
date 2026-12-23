@@ -2,11 +2,12 @@ import json
 
 def save_students(students):
     with open("students.json","w") as file :
-        json.dump(students,file,ident=4)
+        json.dump(students,file,indent=4)
 
 def load_students():
+
     with open("students.json","r") as file :
-        json.load(file)
+        students=json.load(file) 
         return students
 
 
@@ -25,22 +26,29 @@ def add_student():
         "Semester":semester,   
     }
     students = load_students()
-    student.append(student)
+    students.append(student)
     save_students(students)
 
     print("\n Student Added Successful")
-    print(student)
+    
 
 
-def view_all_students():
+def view_all_students() :
 
     students=load_students()
 
 
     if not students :
-        print("! Student Not Found "! )
+        print("\n! Student Not Found !" )
 
     print("\n=====All Students=====")
+
+    for student in students :
+        print(f"Name : ",student["name"])
+        print(f"Roll No : ",student["roll_no"])
+        print(f"Class : ",student["class"])
+        print(f"College : ",student["college"])
+        print(f"Semester : ",student["semester"])
 
 def main_menu():
     while True:
@@ -61,7 +69,7 @@ def main_menu():
         if choice == "1":
             add_student()
         elif choice == "2":
-            print("View All Student Selected :")
+            view_all_students()
         elif choice == "3":
             print("Search Student :")
         elif choice == "4" :
@@ -82,17 +90,3 @@ def main_menu():
         
 
 main_menu()
-
-[
-    {
-        "name":"Raunak",
-        "roll":52,
-        "marks":57
-    }
-
-    {
-        "name":"Raj",
-        "roll":92,
-        "marks":97
-    }
-]
