@@ -48,7 +48,30 @@ def view_all_students() :
         print(f"Roll No : ",student["roll_no"])
         print(f"Class : ",student["class"])
         print(f"College : ",student["college"])
-        print(f"Semester : ",student["semester"])
+        print(f"Semester : ",student["semester"]) 
+
+
+def search_student(): 
+
+        print("\n===SEARCH STUDENT===")
+
+        roll_no = input("Enter Student Roll No. :")
+
+        students = load_students()
+
+        for student in students:
+
+            if student["roll_no"] == roll_no:
+
+                print(f"Name : {student['name']}")
+                print(f"Roll No : {student['roll_no']}")
+                print(f"Class : {student['class']}")
+                print(f"College : {student['college']}")
+                print(f"Semester : {student['semester']}")
+
+                return
+            
+        print("\n! Student Not Found !")
 
 def main_menu():
     while True:
@@ -71,7 +94,7 @@ def main_menu():
         elif choice == "2":
             view_all_students()
         elif choice == "3":
-            print("Search Student :")
+            search_student()
         elif choice == "4" :
             print("Update Student :")
         elif choice == "5":
