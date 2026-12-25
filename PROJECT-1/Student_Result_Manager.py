@@ -15,15 +15,34 @@ def add_student():
     name = input("Enter Your Name :")
     roll_no= input("Enter Student's Roll No.:")
     #Marks=int(input("Enter Students Marks :"))
-    student_class=input("Enter Class :")
+    student_class=input("Enter Student_Class :")
     college=input("Enter College Name :")
     semester=input("Semester :")
+
+    print("\n=====ENTER STUDENT MARKS====")
+
+    linear_algebra = int( input("Enter Linear Algebra Marks :"))
+    computer_organization = int( input("Enter Computer Organization Marks :"))
+    dsa = int( input("Enrter DSA Marks :"))
+    analog_digital = int( input("Enter Analog And Digital Marks : "))
+    economics = int( input("Enter Econo,ics Marks :"))
+
+
     student={
         "name":name,
         "noll_no":roll_no,
-        "class":student_class,
+        "student_class":student_class,
         "college":college,
         "Semester":semester,   
+
+        "marks" :{
+            "Linear Algebra" : linear_algebra,
+            "Computer Organization" : computer_organization,
+            "DSA" : dsa,
+            "Analog And Digital" : analog_digital,
+            "Economics" : economics,
+
+        }
     }
     students = load_students()
     students.append(student)
@@ -46,7 +65,7 @@ def view_all_students() :
     for student in students :
         print(f"Name : ",student["name"])
         print(f"Roll No : ",student["roll_no"])
-        print(f"Class : ",student["class"])
+        print(f"Student_Class : ",student["student_class"])
         print(f"College : ",student["college"])
         print(f"Semester : ",student["semester"]) 
 
@@ -65,13 +84,82 @@ def search_student():
 
                 print(f"Name : {student['name']}")
                 print(f"Roll No : {student['roll_no']}")
-                print(f"Class : {student['class']}")
+                print(f"Student_Class : {student['student_class']}")
                 print(f"College : {student['college']}")
                 print(f"Semester : {student['semester']}")
 
                 return
             
         print("\n! Student Not Found !")
+
+def update_student():
+    print("\n==== Update Student ====")
+
+    roll_no = input("Enter Student Roll Number :")
+
+    students = load_students()
+
+    for student in students :
+
+        if student["roll_no"] == roll_no:
+            print("\n Student Found !")
+            print("ENTER NEW DETAILS")
+
+            name = input("Enter New Name :")
+            student_class = input("Enter New Student_Class :")
+            roll_no = input("Enter New Roll_no.:")
+            college = input("Enter New College :")
+            semester = input("Enter New Semester :")
+
+            student["name"] = name 
+            student["roll_no"] = roll_no 
+            student["student_class"] = student_class
+            student["college"] = college
+            student["semester"] = semester
+
+            save_students(students)
+
+            print("\nStudent Details Updated Seccessfully!")
+
+            return
+
+    print("\nStudent Not Found!")
+
+
+def delete_student():
+
+    print("\n====Delete Student====")
+
+    roll_no = input("Enter Student Roll_no.:")
+
+    students = load_students()
+
+    for student in students :
+
+        if student["roll_no"] == roll_no :
+
+            print("\n Student found!")
+            print(f"Name:{student['name']}")
+
+            confirm = input("Are You Sure You Want to Delete? (yes/no): ") 
+
+            if confirm.lower() == "yes" :
+
+                students.remove(student)
+
+                save_students(students)
+
+                print("\nStudent Deleted Successfully!")
+
+            else :
+
+                print("\n Deletion Cancelled!")
+
+            return 
+
+    print("\nStudent Not Found!")
+
+
 
 def main_menu():
     while True:
@@ -96,9 +184,9 @@ def main_menu():
         elif choice == "3":
             search_student()
         elif choice == "4" :
-            print("Update Student :")
+            update_student()
         elif choice == "5":
-            print("Delete Student:")
+            delete_student()
         elif choice == "6" :    
             print("Calculate Result :")
         elif choice == "7" :

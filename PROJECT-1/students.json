@@ -1,9 +1,31 @@
 [
     {
-        "name": "ABU",
-        "roll_no": "23",
+        "name": "ABU HUZAIFA ANSARI",
+        "roll_no": "05",
         "class": "9th",
         "college": "NSEC",
-        "semester": "3rd"
+        "semester": "3RD",
+        "student_class": "CSE"
+    },
+    {
+        "name": "Shivam Kumar\\",
+        "noll_no": "06",
+        "student_class": "CSA(AIML)",
+        "college": "NSEC",
+        "Semester": "3rd"
+    },
+    {
+        "name": "Aarav Kumar",
+        "noll_no": "07",
+        "student_class": "IT",
+        "college": "NSEC",
+        "Semester": "3rd",
+        "marks": {
+            "Linear Algebra": 98,
+            "Computer Organization": 98,
+            "DSA": 98,
+            "Analog And Digital": 98,
+            "Economics": 98
+        }
     }
 ]
