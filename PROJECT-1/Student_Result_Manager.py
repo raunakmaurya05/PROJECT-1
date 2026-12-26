@@ -13,29 +13,59 @@ def load_students():
         return students
 
 
+def get_valid_input(messege):
+
+    while True :
+
+        value = input(messege).strip()
+
+        if value == "":
+            print("Input Cannot Be Empty ! Try again.")
+
+        else:
+            return value 
+
+
+def get_valid_marks(subject):
+
+    while True :
+
+        try :
+            marks = int(input(f"Enter {subject}marks:"))
+
+            if 0 <= marks <= 100 :
+                return marks 
+
+            else :
+                print("Marks must be between 0 and 100!")
+
+        except ValueError:
+            print("Please enter numbers only!")
+
+
 def add_student():
-    name = input("Enter Your Name :")
-    roll_no= input("Enter Student's Roll No.:")
+    name = get_valid_input("Enter Student Name :")
+    roll_no = get_valid_input("Enter Student's Roll No.:")
     #Marks=int(input("Enter Students Marks :"))
-    student_class=input("Enter Student_Class :")
-    college=input("Enter College Name :")
-    semester=input("Semester :")
+    student_class = get_valid_input("Enter Student_Class :")
+    college = get_valid_input("Enter College Name :")
+    semester = get_valid_input("Semester :")
 
-    print("\n=====ENTER STUDENT MARKS====")
+    print("\n=====ENTER SUBJECT MARKS====")
 
-    linear_algebra = int( input("Enter Linear Algebra Marks :"))
-    computer_organization = int( input("Enter Computer Organization Marks :"))
-    dsa = int( input("Enrter DSA Marks :"))
-    analog_digital = int( input("Enter Analog And Digital Marks : "))
-    economics = int( input("Enter Econo,ics Marks :"))
+    linear_algebra = get_valid_marks("Linear Algebra")
+    computer_organization = get_valid_marks("Computer Organization")
+    dsa = get_valid_marks("DSA")
+    analog_digital = get_valid_marks("Analog And Digital")
+    economics = get_valid_marks("Economics")
 
 
     student={
         "name":name,
-        "noll_no":roll_no,
+        "roll_no":roll_no,
         "student_class":student_class,
         "college":college,
-        "Semester":semester,   
+        "semester":semester,   
 
         "marks" :{
             "Linear Algebra" : linear_algebra,
@@ -161,11 +191,14 @@ def view_all_students() :
     print("\n=====All Students=====")
 
     for student in students :
-        print(f"Name : ",student["name"])
-        print(f"Roll No : ",student["roll_no"])
-        print(f"Student_Class : ",student["student_class"])
-        print(f"College : ",student["college"])
-        print(f"Semester : ",student["semester"]) 
+        print(f"Name : {student['name']}")
+        print(f"Roll No : {student['roll_no']}")
+        print(f"Student_Class : {student['student_class']}")
+        print(f"College : {student['college']}")
+        print(f"Semester : {student['semester']}") 
+        print()
+        print("-" * 35)
+        print()
 
 
 def search_student(): 

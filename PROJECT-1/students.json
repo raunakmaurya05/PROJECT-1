@@ -7,25 +7,43 @@
         "semester": "3RD",
         "student_class": "CSE"
     },
+    
     {
-        "name": "Shivam Kumar\\",
+        "name": "Shivam Kumar",
         "roll_no": "06",
         "student_class": "CSA(AIML)",
         "college": "NSEC",
-        "Semester": "3rd"
+        "semester": "3rd"
+
     },
+
     {
         "name": "Aarav Kumar",
         "roll_no": "07",
         "student_class": "IT",
         "college": "NSEC",
-        "Semester": "3rd",
+        "semester": "3rd",
         "marks": {
             "Linear Algebra": 98,
             "Computer Organization": 98,
             "DSA": 98,
             "Analog And Digital": 98,
             "Economics": 98
+        }
+    },
+    
+    {
+        "name": "Aditya",
+        "roll_no": "18",
+        "student_class": "EC",
+        "college": "GEC",
+        "semester": "1st",
+        "marks": {
+            "Linear Algebra": 90,
+            "Computer Organization": 91,
+            "DSA": 89,
+            "Analog And Digital": 93,
+            "Economics": 87
         }
     }
 ]
