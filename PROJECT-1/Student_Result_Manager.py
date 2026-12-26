@@ -1,4 +1,6 @@
-import json 
+import json
+import re
+from turtle import st 
 
 def save_students(students):
     with open("students.json","w") as file :
@@ -49,7 +51,103 @@ def add_student():
     save_students(students)
 
     print("\n Student Added Successful")
-    
+
+
+def calculate_result():
+
+    print("\n===== CALCULATE RESULT =====")
+
+    roll_no = input("Enter Student Roll Number :")
+
+    students = load_students()
+
+    for student in students :
+
+        if student["roll_no"] == roll_no :
+            if "marks" not in student :
+                print("Makrs not Avilable!")
+                return 
+
+            marks = student["marks"]
+
+            total = sum(marks.values())
+
+            percentage = (total/500) * 100 
+
+            if percentage >=  90:
+                grade = "A+"
+
+            elif percentage >= 80 :
+                grade = "A"
+
+            elif percentage >= 70 :
+                grade = "B"
+
+            elif percentage >= 60 :
+                grade = "C"
+
+            elif percentage >= 40:
+                garde = "D"
+
+            else :
+                grade = "F"
+
+            if all(mark >= 33 for mark in marks.values()):
+                status = "PASS"
+
+            else :
+                status = "FAIL"
+
+            print("\n ===== STUDENT RESULT ====")
+
+            print(f"Name: {student['name']}")
+            print(f"Roll Number: {student['roll_no']}")
+            print(f"Total Marks: {total}/500")
+            print(f"Percentage: {percentage:.2f}%")
+            print(f"Grade: {grade}")
+            print(f"Result:{status}")
+
+            return
+
+    print("Student NOt Found! ")
+
+
+def show_topper():
+
+    print("\n==== STUDENT TOPPER ====")
+
+    students = load_students()
+
+    if not students:
+        print("No Student Record Found!")
+        return 
+
+    topper = None 
+    highest_marks = -1 
+
+    for student in students :
+        if "marks" not in students:
+            continue 
+
+    total = sum(student["marks"].values())
+
+    if total > highest_marks:
+        highest_marks = total 
+        topper = student 
+
+    if topper is None :
+        print("No Marks Record Found!")
+        return 
+
+    percentage = (highest_marks / 500) * 100
+
+    print("\n ==== TOPPER DETAIL ====")
+
+    print(f"Name :{topper['name']}")
+    print(f"Roll No :{topper['roll_no']}")
+    print(f"Total Marks:{highest_marks}/500")
+    print(f"Percentage:{percentage:.2f}%")
+        
 
 
 def view_all_students() :
@@ -188,9 +286,9 @@ def main_menu():
         elif choice == "5":
             delete_student()
         elif choice == "6" :    
-            print("Calculate Result :")
+            calculate_result()
         elif choice == "7" :
-            print("Show Topper :")
+            show_topper()
         elif choice =="8":
             print("Exiting Student Result Manager :")
             break
