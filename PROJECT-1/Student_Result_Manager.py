@@ -1,6 +1,5 @@
 import json
-import re
-from turtle import st 
+
 
 def save_students(students):
     with open("students.json","w") as file :
@@ -45,7 +44,26 @@ def get_valid_marks(subject):
 
 def add_student():
     name = get_valid_input("Enter Student Name :")
-    roll_no = get_valid_input("Enter Student's Roll No.:")
+
+    while True :
+        roll_no = get_valid_input("Enter Roll No.:")
+
+        students = load_students()
+        duplicate = False 
+
+        for student in students :
+            if student.get("roll_no") == roll_no :
+                duplicate = True 
+                break 
+
+        if duplicate :
+            print ("\n This Roll Number already belongs to another student! ")
+            print("Please Enter a different Rolll Number")
+
+        else :
+            break
+
+
     #Marks=int(input("Enter Students Marks :"))
     student_class = get_valid_input("Enter Student_Class :")
     college = get_valid_input("Enter College Name :")

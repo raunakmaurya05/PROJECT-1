@@ -2,21 +2,18 @@
     {
         "name": "ABU HUZAIFA ANSARI",
         "roll_no": "05",
-        "class": "9th",
+        "class": "CSE",
         "college": "NSEC",
         "semester": "3RD",
         "student_class": "CSE"
     },
-    
     {
         "name": "Shivam Kumar",
         "roll_no": "06",
         "student_class": "CSA(AIML)",
         "college": "NSEC",
         "semester": "3rd"
-
     },
-
     {
         "name": "Aarav Kumar",
         "roll_no": "07",
@@ -31,7 +28,6 @@
             "Economics": 98
         }
     },
-    
     {
         "name": "Aditya",
         "roll_no": "18",
@@ -44,6 +40,20 @@
             "DSA": 89,
             "Analog And Digital": 93,
             "Economics": 87
+        }
+    },
+    {
+        "name": "Ashok Samrat",
+        "roll_no": "19",
+        "student_class": "CSE",
+        "college": "IIIT Kalyani",
+        "semester": "5th",
+        "marks": {
+            "Linear Algebra": 98,
+            "Computer Organization": 97,
+            "DSA": 94,
+            "Analog And Digital": 96,
+            "Economics": 95
         }
     }
 ]
