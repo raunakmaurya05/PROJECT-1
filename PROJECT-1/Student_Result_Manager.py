@@ -30,7 +30,7 @@ def get_valid_marks(subject):
     while True :
 
         try :
-            marks = int(input(f"Enter {subject}marks:"))
+            marks = int(input(f"Enter {subject}marks:").strip())
 
             if 0 <= marks <= 100 :
                 return marks 
@@ -135,7 +135,7 @@ def calculate_result():
                 grade = "C"
 
             elif percentage >= 40:
-                garde = "D"
+                grade = "D"
 
             else :
                 grade = "F"
@@ -170,20 +170,24 @@ def show_topper():
         print("No Student Record Found!")
         return 
 
-    topper = None 
+    toppers = []
     highest_marks = -1 
 
     for student in students :
-        if "marks" not in students:
+
+        if "marks" not in student:
             continue 
 
-    total = sum(student["marks"].values())
+        total = sum(student["marks"].values())
 
-    if total > highest_marks:
-        highest_marks = total 
-        topper = student 
+        if total > highest_marks:
+            highest_marks = total 
+            topper = [student]
 
-    if topper is None :
+        elif total == highest_marks :
+            toppers.append(student)
+
+    if not toppers :
         print("No Marks Record Found!")
         return 
 
@@ -191,10 +195,12 @@ def show_topper():
 
     print("\n ==== TOPPER DETAIL ====")
 
-    print(f"Name :{topper['name']}")
-    print(f"Roll No :{topper['roll_no']}")
-    print(f"Total Marks:{highest_marks}/500")
-    print(f"Percentage:{percentage:.2f}%")
+    for topper in toppers :
+
+        print(f"Name :{topper['name']}")
+        print(f"Roll No :{topper['roll_no']}")
+        print(f"Total Marks:{highest_marks}/500")
+        print(f"Percentage:{percentage:.2f}%")
         
 
 
@@ -252,25 +258,72 @@ def update_student():
 
         if student["roll_no"] == roll_no:
             print("\n Student Found !")
-            print("ENTER NEW DETAILS")
 
-            name = input("Enter New Name :")
-            student_class = input("Enter New Student_Class :")
-            roll_no = input("Enter New Roll_no.:")
-            college = input("Enter New College :")
-            semester = input("Enter New Semester :")
+            print("\n1. Update Student Details ")
 
-            student["name"] = name 
-            student["roll_no"] = roll_no 
-            student["student_class"] = student_class
-            student["college"] = college
-            student["semester"] = semester
+            print("2 Update Subject Marks ")
 
-            save_students(students)
+            choice = input("Enter Your Choice :")
 
-            print("\nStudent Details Updated Seccessfully!")
+            if choice == "1" :
 
-            return
+                print("ENTER NEW DETAILS")
+
+                name = get_valid_input("Enter New Name :")
+                student_class = get_valid_input("Enter New Student_Class :")
+                roll_no = get_valid_input("Enter New Roll_no.:")
+                college = get_valid_input("Enter New College :")
+                semester = get_valid_input("Enter New Semester :")
+
+                student["name"] = name 
+                student["roll_no"] = roll_no 
+                student["student_class"] = student_class
+                student["college"] = college
+                student["semester"] = semester
+
+                save_students(students)
+
+                print("\nStudent Details Updated Seccessfully!")
+
+                return
+
+            elif choice == "2" :
+
+                if "marks" not in student :
+                    print("Marks not Available!")
+                    return
+
+                marks = student["marks"]
+
+                print("\n==== Subject Marks =====")
+
+                subjects = list(marks.keys())
+
+                for i, subject in enumerate(subjects, start=1):
+                    print(f"{i}. {subject}: {marks[subject]}")
+
+                while True :
+                    selected_subject = input("\nEnter Subject Name :").strip().title()
+
+                    if selected_subject in marks :
+                        break
+
+                    else:
+                        print("Invalid Subject Name !")
+                        print("Pease Enter a Valid Subject Name.")
+
+                new_marks =  get_valid_marks(selected_subject)
+
+                marks[selected_subject] = new_marks 
+
+                save_students(students)
+                print("\nMarks Updated")
+
+                return
+            else:
+                print("Invalid Choice!")
+                return 
+
 
     print("\nStudent Not Found!")
 
